@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakaporn Fangtong Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm reading column, ledger-style rows for facts, case cards that show problem / solution / result at rest */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #55627a;
+  --line: #d9dfe8;
+  --accent: #0e6574;
+  --accent-soft: #dff0f2;
+  --mark: #b45f06;
+  --display: "Bricolage Grotesque", "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1624; --surface: #172033; --ink: #e8edf6; --muted: #9aa8c0;
+    --line: #2a3650; --accent: #5cc3d3; --accent-soft: #15333b; --mark: #f0a24a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1624; --surface: #172033; --ink: #e8edf6; --muted: #9aa8c0;
+  --line: #2a3650; --accent: #5cc3d3; --accent-soft: #15333b; --mark: #f0a24a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.7;
+}
+html[data-lang="th"] [lang="en"] { display: none !important; }
+html[data-lang="en"] [lang="th"] { display: none !important; }
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 700; letter-spacing: .01em; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.toggle button {
+  font: inherit; font-size: 13px; font-weight: 600; border: 0; background: transparent; color: var(--muted);
+  padding: 6px 14px; cursor: pointer; min-height: 34px;
+}
+.toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .toggle button[aria-pressed="true"] { color: #0f1624; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toggle button[aria-pressed="true"] { color: #0f1624; } }
+
+/* hero */
+.hero { padding: 56px 0 36px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+h1 { font-family: var(--display); font-size: clamp(36px, 7vw, 60px); line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.stat { padding: 18px 20px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--mark); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
+@media (max-width: 560px) { .stat { border-right: 0; border-bottom: 1px solid var(--line); } .stat:last-child { border-bottom: 0; } }
+
+/* sections */
+section { padding: 36px 0; }
+h2 { font-family: var(--display); font-size: 28px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 64ch; }
+
+/* case cards */
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+.case h3 { font-family: var(--display); font-size: 22px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; padding: 0; list-style: none; }
+.tags li { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.psr { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 720px) { .psr { grid-template-columns: repeat(3, 1fr); } }
+.psr div { border-top: 3px solid var(--line); padding-top: 8px; }
+.psr div.r { border-top-color: var(--mark); }
+.psr div.p { border-top-color: var(--muted); }
+.psr div.s { border-top-color: var(--accent); }
+.psr h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.psr p { margin: 0; font-size: 15px; }
+details { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+details ul { margin: 8px 0 4px; padding-left: 20px; }
+details li { margin-bottom: 6px; font-size: 15px; }
+.tablewrap { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 460px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* skills */
+.skillgrid { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.skillrow { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.skillrow:last-child { border-bottom: 0; }
+.skillrow b { color: var(--accent); }
+@media (min-width: 720px) { .skillrow { grid-template-columns: 200px 1fr; gap: 20px; } }
+
+/* experience */
+.job { display: grid; grid-template-columns: 1fr; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.job:last-child { border-bottom: 0; }
+.job .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.job .what b { display: block; }
+.job .what span { color: var(--muted); font-size: 15px; }
+@media (min-width: 720px) { .job { grid-template-columns: 170px 1fr; } }
+
+ul.plain { padding-left: 20px; margin: 0; }
+ul.plain li { margin-bottom: 6px; }
+footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 20px; }
+.contact a { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="brand">P. Fangtong</span>
+    <nav aria-label="sections">
+      <a href="#cases"><span lang="th">ผลงาน</span><span lang="en">Case studies</span></a>
+      <a href="#skills"><span lang="th">ทักษะ</span><span lang="en">Skills</span></a>
+      <a href="#experience"><span lang="th">ประสบการณ์</span><span lang="en">Experience</span></a>
+      <a href="#contact"><span lang="th">ติดต่อ</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-th" aria-pressed="true">ไทย</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <p class="eyebrow"><span lang="th">Business Analyst · งานประกันชีวิตและระบบอัตโนมัติ</span><span lang="en">Business Analyst · Insurance Operations &amp; Process Automation</span></p>
+  <h1>Pakaporn Fangtong</h1>
+  <p class="lead">
+    <span lang="th">ประสบการณ์งานประกันชีวิตกว่า 10 ปี ทั้งงานพิจารณารับประกัน งานสินไหมแบบ Cashless และการดูแลโรงพยาบาลพันธมิตร ฉันมองหาจุดที่งานมือติดขัด ออกแบบกติกาธุรกิจร่วมกับผู้ใช้ แล้วสร้างระบบอัตโนมัติมาแทนที่ ด้วยเครื่องมือที่องค์กรมีอยู่แล้ว</span>
+    <span lang="en">Ten-plus years in life insurance across underwriting, cashless claims and hospital partner management. I find where manual work breaks, define the business rules with the people who use them, and replace the work with automation built on tools the company already has.</span>
+  </p>
+  <div class="stats">
+    <div class="stat"><b>98%</b><span lang="th">เวลางานประจำวันที่ลดลง (ประมาณ 4 ชั่วโมงเหลือ 4 นาที)</span><span lang="en">less daily processing time (about 4 hours to 4 minutes)</span></div>
+    <div class="stat"><b>~3,000</b><span lang="th">เคสต่อเดือนที่ระบบอัตโนมัติรองรับ</span><span lang="en">cases a month handled by the automations</span></div>
+    <div class="stat"><b>2–3 s</b><span lang="th">โหลดเคสทั้งรอบใน UW Assign (เดิมประมาณ 5 นาทีต่อ 5 เคส)</span><span lang="en">to load a whole round in UW Assign (was about 5 minutes for 5 cases)</span></div>
+    <div class="stat"><b>10+</b><span lang="th">ปีในธุรกิจประกันชีวิตและสุขภาพ</span><span lang="en">years in life and health insurance</span></div>
+  </div>
+</div>
+
+<section id="cases">
+  <h2><span lang="th">ผลงานเชิงวิเคราะห์ 3 เรื่อง</span><span lang="en">Three case studies</span></h2>
+  <p class="sub"><span lang="th">แต่ละเรื่องเล่าตามลำดับ ปัญหา วิธีแก้ และผลลัพธ์ กดดูรายละเอียดเพื่ออ่านกติกาธุรกิจ การตัดสินใจออกแบบ และบทเรียน ข้อมูลทั้งหมดเล่าแบบไม่ระบุข้อมูลลูกค้า</span><span lang="en">Each case runs problem, solution, result. Open the details for business rules, design decisions and lessons. No customer data is shown anywhere.</span></p>
+
+  <!-- Case 1 -->
+  <article class="case" id="case-eapp">
+    <h3><span lang="th">1. รายงาน E-App Bypass ประจำวัน</span><span lang="en">1. Daily E-App Bypass report</span></h3>
+    <ul class="tags"><li>Power Automate</li><li>Office Scripts</li><li>Excel</li><li>Business rules</li></ul>
+    <div class="psr">
+      <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
+        <p><span lang="th">ทีมรับประกันภัยต้องหาเองทุกวันว่าเคสไหนที่ลูกค้ายังไม่ชำระเบี้ยตอนส่งใบสมัคร ฝ่ายการเงินคีย์เงินเข้าระบบแล้ว ข้อมูลอยู่ในไฟล์หลายชีตและหลายเดือน เคสหลุดทำให้วันเริ่มคุ้มครองผิด ซึ่งกระทบมูลค่าเวนคืน วันขาดอายุ และระยะเวลารอคอยในการเคลม</span><span lang="en">Underwriting searched by hand each day for deferred-payment cases that Finance had paid, across a file with many sheets and months of backlog. A missed case meant a wrong coverage start date, which flows into cash value, lapse date and claim waiting periods.</span></p></div>
+      <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
+        <p><span lang="th">Cloud flow ใน Power Automate ทำงานทุกวัน 17.00 น. ใช้ Office Script อ่านไฟล์ของฝ่ายบัญชี กรองเคสที่รับเงินวันนั้น แล้วส่งอีเมลสรุปถึงทีม โดยไม่ต้องซื้อซอฟต์แวร์เพิ่ม และไม่เพิ่มงานให้ฝ่ายบัญชี</span><span lang="en">A Power Automate cloud flow runs every day at 17:00. An Office Script reads Finance's file, keeps the cases paid that day and emails the summary to the team. No new software, and no extra work for Finance.</span></p></div>
+      <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
+        <p><span lang="th">เลิกค้นหาด้วยมือ ได้รายงานตรงเวลาทุกวัน เมื่อไฟล์ฝ่ายบัญชีเปลี่ยนโครงสร้างเป็นรายเดือน ระบบถูกปรับให้ใช้ต่อได้ และจับเคสค้างข้ามเดือนได้ 2 เคสในการทดสอบ ที่ระบบเดิมมองไม่เห็น</span><span lang="en">Manual searching stopped and the report arrives on time. When Finance moved to monthly files, the flow was adapted, and in testing it caught 2 carried-over cases the old logic could not see.</span></p></div>
+    </div>
+    <details>
+      <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
+      <div class="tablewrap"><table>
+        <thead><tr><th>ID</th><th><span lang="th">กติกาธุรกิจ</span><span lang="en">Business rule</span></th></tr></thead>
+        <tbody>
+          <tr><td>BR-1</td><td><span lang="th">เคสขึ้นรายงานเมื่อวันที่บันทึกรับเงินเท่ากับวันนั้น</span><span lang="en">A case appears when its payment-recorded date is today.</span></td></tr>
+          <tr><td>BR-2</td><td><span lang="th">ต้องเป็นเคส E-App Bypass (Pre-app = Y)</span><span lang="en">The case must be E-App Bypass (Pre-app = Y).</span></td></tr>
+          <tr><td>BR-3</td><td><span lang="th">ไม่สนว่าเคสอยู่ในไฟล์เดือนไหน ถ้ารับเงินวันนี้ก็ต้องขึ้น</span><span lang="en">The month of the file does not matter; paid today means reported.</span></td></tr>
+          <tr><td>BR-4</td><td><span lang="th">ถ้าไม่มีเคสต้องแจ้ง 0 เคส ไม่ใช่เงียบ เพื่อให้แยก "ไม่มีเคส" จาก "ระบบพัง"</span><span lang="en">With no cases the email says 0, never silence, so "no cases" is distinguishable from "broken".</span></td></tr>
+        </tbody></table></div>
+      <ul>
+        <li><span lang="th">อ่านคอลัมน์จากชื่อหัวตาราง แทนตำแหน่ง เพื่อทนต่อการเพิ่มลดคอลัมน์ของฝ่ายบัญชี</span><span lang="en">Columns are found by header name, not position, so Finance can reshape the file.</span></li>
+        <li><span lang="th">ใช้เวลาไทย (UTC+7) และรองรับวันที่แบบ พ.ศ. กับ ค.ศ. กันวันคลาดเคลื่อน</span><span lang="en">Thai time (UTC+7) and both Buddhist-era and Gregorian dates, to avoid off-by-one days.</span></li>
+        <li><span lang="th"><b>บทเรียน:</b> ผลทดสอบแรกแสดง 0 เคส ทั้งที่ควรมี 2 ตรวจ run history ทีละขั้นจึงพบว่าขั้นในกล่องซ้อนยังเรียกสคริปต์เก่าและตั้งให้ข้ามเมื่อพลาด จึงไม่มี error จากนั้นตรวจค่าตั้งของทุกขั้นแยกกัน และเสนอให้แจ้งผู้ดูแลเมื่อขั้นนั้นล้มเหลว</span><span lang="en"><b>Lesson:</b> the first test showed 0 cases when 2 were expected. Walking the run history step by step showed a nested step still calling the old script and set to continue on failure, so no error appeared. I now check every step's settings separately and recommend alerting the owner when that step fails.</span></li>
+        <li><span lang="th"><b>ข้อเสนอต่อยอด:</b> ลดคอลัมน์ข้อมูลอ่อนไหวในอีเมล ทำระยะย้อนหลังให้ปรับได้ และตกลงชื่อไฟล์กับหัวคอลัมน์ขั้นต่ำกับฝ่ายบัญชี</span><span lang="en"><b>Next:</b> fewer sensitive columns in the email, a configurable look-back, and an agreed minimum for file names and headers with Finance.</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- Case 2 -->
+  <article class="case" id="case-assign">
+    <h3><span lang="th">2. UW Assign ระบบแจกเคสและบาลานซ์ภาระงาน</span><span lang="en">2. UW Assign, case assignment and workload balancing</span></h3>
+    <ul class="tags"><li>Web app</li><li>Role-based access</li><li>Audit log</li><li>PDPA</li></ul>
+    <div class="psr">
+      <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
+        <p><span lang="th">ผู้แจกงานต้องค้นหาเลขกรมธรรม์ทีละเคสในไฟล์ระบบ แล้วคัดลอกลงไฟล์ Assign Log ใช้เวลาประมาณ 1 นาทีต่อเคส และคำนวณภาระงานด้วยมือ จึงตรวจย้อนยากว่าทำไมเคสไปอยู่กับคนนั้น</span><span lang="en">The Assigner searched the daily system extract for each policy number and copied it into the Assign Log, about 1 minute per case, and balanced workload by hand. It was hard to show later why a case went to a given person.</span></p></div>
+      <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
+        <p><span lang="th">เว็บแอปในเครือข่ายบริษัท คลิกเดียวโหลดเคสใหม่ของรอบ ใช้กติกาน้ำหนักงาน (หน่วยงานตามประเภท ความจุต่อคน เคส Voice และ Memo) เสนอผู้รับเคส ผู้แจกงานแก้ได้ทุกข้อเสนอ และระบบบันทึกทุกการมอบหมาย</span><span lang="en">An intranet web app loads a round's new cases in one click, applies weighted workload rules (job-type units, capacity per person, voice and memo ownership) to suggest an underwriter, lets the Assigner override any suggestion, and logs every assignment.</span></p></div>
+      <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
+        <p><span lang="th">โหลดทั้งรอบใน 2–3 วินาที ไม่ว่ามี 5 หรือ 10 เคส (เดิมประมาณ 5 นาทีสำหรับ 5 เคส) ภาระงานกระจายตามกติกา ทุกการมอบหมายตรวจย้อนได้ และออกสรุปรายเดือนเป็น Excel ได้</span><span lang="en">A round loads in 2–3 seconds whether it has 5 or 10 cases (about 5 minutes for 5 before). Workload follows rules, every assignment is traceable, and the monthly summary exports to Excel.</span></p></div>
+    </div>
+    <details>
+      <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
+      <ul>
+        <li><span lang="th"><b>กติกาเป็นค่าตั้ง:</b> หน่วยงาน ความจุ รอบ วันหยุด และลำดับอนุมัติ แก้ได้โดยผู้แจกงาน ไม่ต้องสร้างใหม่</span><span lang="en"><b>Rules as settings:</b> units, capacity, rounds, holidays and approval order are editable by the Assigner, with no rebuild.</span></li>
+        <li><span lang="th"><b>สิทธิ์ตามบทบาท:</b> ผู้รับประกันดูได้อย่างเดียว การแจกงานและตั้งค่าถูกบล็อกที่ฝั่งเซิร์ฟเวอร์ ไม่ใช่แค่ซ่อนปุ่ม</span><span lang="en"><b>Roles:</b> underwriters get read-only views; assigning and settings are blocked on the server, not just hidden.</span></li>
+        <li><span lang="th"><b>ความเป็นส่วนตัว:</b> ไม่อ่านเลขบัตรประชาชน ไม่เก็บข้อมูลส่วนบุคคลจากไฟล์ บันทึกทุกการล็อกอินและการกระทำ และล้างชื่อลูกค้าเก่าได้ตามกำหนด</span><span lang="en"><b>Privacy:</b> national ID numbers are not read, personal data from the extract is not stored, every login and action is logged, and old names can be cleared on a schedule.</span></li>
+        <li><span lang="th"><b>เอกสาร:</b> คู่มือผู้ใช้ 17 หน้าพร้อมตารางแก้ปัญหา และเขียนข้อจำกัดไว้ชัด เช่น ระบบแยกเคส Voice เองไม่ได้ ต้องให้ผู้แจกงานปรับประเภทด้วยมือ</span><span lang="en"><b>Documentation:</b> a 17-page manual with a troubleshooting table, and known limits written down, such as voice-file cases needing a manual job-type change.</span></li>
+        <li><span lang="th"><b>บทเรียน:</b> เครื่องมือที่คนใช้ทุกวันต้องมีกติกา สิทธิ์ และข้อจำกัดเขียนไว้ เพื่อให้คนอื่นใช้และแก้ต่อได้อย่างปลอดภัย</span><span lang="en"><b>Lesson:</b> a tool people rely on daily needs its rules, permissions and limits written down so others can use and change it safely.</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- Case 3 -->
+  <article class="case" id="case-benefit">
+    <h3><span lang="th">3. ระบบตรวจสอบตารางผลประโยชน์กรมธรรม์ (QR เดียว ยืนยันตัวตนก่อนดู)</span><span lang="en">3. Secure policy benefit table lookup (one QR, identity check first)</span></h3>
+    <ul class="tags"><li>Requirements</li><li>Options analysis</li><li>Static site</li><li>Web Crypto</li><li>UAT</li></ul>
+    <div class="psr">
+      <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
+        <p><span lang="th">ธุรกิจขอ QR แยกต่อตารางผลประโยชน์ ซึ่งเพิ่มงานไม่สิ้นสุด ไม่มีการยืนยันตัวตน ใครได้ QR ก็เปิดได้ และ IT อนุญาตเฉพาะโฟลเดอร์แบบอ่านอย่างเดียว ไม่มีโค้ดฝั่งเซิร์ฟเวอร์ ความต้องการจริงคือลูกค้าดูตารางของตัวเองได้ง่าย และคนอื่นดูไม่ได้</span><span lang="en">The business asked for one QR code per benefit table. That means endless link work, no identity check (anyone holding the QR can open it), and IT only allows a read-only static folder with no server code. The real need: customers see their own table easily, and nobody else can.</span></p></div>
+      <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
+        <p><span lang="th">เปรียบเทียบ 2 ทางเลือก แล้วเสนอ QR เดียวทั้งระบบ พร้อมยืนยันตัวตน (เลขกรมธรรม์กับเลขท้ายบัตร 4 ตัว หรือเลขบัตรกับชื่อสกุล) การตรวจทำในเบราว์เซอร์ รายชื่อสมาชิกถูกเข้ารหัส (PBKDF2 และ AES-GCM) ไม่มีรายชื่อที่อ่านออกบนเซิร์ฟเวอร์ และตารางแสดงเป็นภาพมีลายน้ำ</span><span lang="en">I compared two options and recommended one QR for the whole system plus identity verification (policy number with the last 4 ID characters, or ID with name). The check runs in the browser, the member list is encrypted (PBKDF2 and AES-GCM) so no readable list sits on the server, and tables show as watermarked images.</span></p></div>
+      <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
+        <p><span lang="th">ผ่านการทดสอบด้วยข้อมูลจำลอง เพิ่มตารางใหม่เหลือแค่ใส่ PDF แล้วสร้างดัชนีใหม่ ส่งมอบหน้าค้นหาแบบมือถือภาษาไทย เครื่องมือสร้างดัชนีแบบออฟไลน์ QR เดียว คู่มือผู้ดูแล และสไลด์สำหรับผู้มีส่วนได้ส่วนเสีย 12 หน้า พร้อมรายการความเสี่ยงที่ส่งต่อให้ IT</span><span lang="en">Passed testing on mock data. Adding a table is now "drop in a PDF and rebuild the index". Delivered: a Thai mobile search page, an offline index builder, one QR code, an admin guide and a 12-slide stakeholder deck, with open risks handed to IT.</span></p></div>
+    </div>
+    <details>
+      <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
+      <div class="tablewrap"><table>
+        <thead><tr><th><span lang="th">เกณฑ์</span><span lang="en">Criterion</span></th><th><span lang="th">A: QR ตรงไปทุกตาราง</span><span lang="en">A: QR per table</span></th><th><span lang="th">B: QR เดียว + ยืนยันตัวตน</span><span lang="en">B: one QR + verification</span></th></tr></thead>
+        <tbody>
+          <tr><td><span lang="th">จำนวน QR ที่ต้องดูแล</span><span lang="en">QR codes to manage</span></td><td><span lang="th">เพิ่มไม่สิ้นสุด</span><span lang="en">Grows without end</span></td><td><span lang="th">1 อันทั้งระบบ</span><span lang="en">One for the system</span></td></tr>
+          <tr><td><span lang="th">ใครเปิดตารางได้</span><span lang="en">Who can open a table</span></td><td><span lang="th">ใครถือ QR ก็ได้</span><span lang="en">Anyone holding the QR</span></td><td><span lang="th">เฉพาะคนที่กรอกข้อมูลตรงกัน</span><span lang="en">Only someone entering matching data</span></td></tr>
+          <tr><td><span lang="th">ความเสี่ยงข้อมูลรั่ว</span><span lang="en">Data-leak risk</span></td><td><span lang="th">สูง</span><span lang="en">High</span></td><td><span lang="th">ต่ำกว่า ส่วนที่เหลือส่งต่อ IT</span><span lang="en">Lower; remaining gaps to IT</span></td></tr>
+          <tr><td><span lang="th">ตรงข้อจำกัดของ IT</span><span lang="en">Fits IT constraint</span></td><td><span lang="th">ใช่</span><span lang="en">Yes</span></td><td><span lang="th">ใช่ ทำงานในเบราว์เซอร์ทั้งหมด</span><span lang="en">Yes, runs fully in the browser</span></td></tr>
+        </tbody></table></div>
+      <ul>
+        <li><span lang="th">ปรับข้อกำหนดเดิม: การค้นด้วยเลขกรมธรรม์อย่างเดียวไม่ปลอดภัย เพราะเลขเรียงลำดับเดาง่าย จึงเพิ่มการถามเลขท้ายบัตร 4 ตัว</span><span lang="en">Changed the brief: searching by policy number alone is unsafe because numbers run in sequence, so the last 4 ID characters are required too.</span></li>
+        <li><span lang="th">ข้อความผิดพลาดเดียวกันทุกกรณี จึงไม่บอกว่าช่องไหนผิดหรือมีกรมธรรม์นั้นหรือไม่</span><span lang="en">One generic error message, so it never reveals which field was wrong or whether a policy exists.</span></li>
+        <li><span lang="th"><b>UAT พบ 2 เรื่อง แก้ภายในวัน:</b> กติกาตรวจเลขบัตรทำให้ข้อมูลทดสอบ 15 รายค้นไม่ได้เลย จึงถอดออก (ไม่เพิ่มความปลอดภัย และข้อมูลจริงก็ผิดได้) และรองรับพาสปอร์ตแทน อีกเรื่องคือ QR ชี้ผิดที่อยู่ จึงสร้างใหม่และตรวจด้วยตัวถอดรหัส QR ก่อนส่งมอบ</span><span lang="en"><b>UAT found 2 issues, both fixed the same day:</b> the ID check-digit rule blocked all 15 mock members, so I removed it (no security gain, and real data can fail it) and added passport support. The QR pointed to the wrong address, so I regenerated it and verified it with a QR decoder.</span></li>
+        <li><span lang="th"><b>ความเสี่ยงที่เขียนไว้พร้อมเจ้าของ:</b> เปิด PDF ตรงจาก URL ได้ (IT), ภาพหน้าจอกันไม่ได้ (ธุรกิจยอมรับ มีลายน้ำ), การล็อกเอาต์อยู่ในเบราว์เซอร์ ระยะยาวย้ายไป API ฝั่งเซิร์ฟเวอร์ (IT) ฉันไม่นำเสนอว่าปลอดภัยสมบูรณ์</span><span lang="en"><b>Risks written down with owners:</b> a PDF opens directly by URL (IT), screenshots cannot be prevented (accepted by the business, watermarked), the lockout lives in the browser so long term verification moves to a server API (IT). I did not present it as fully secure.</span></li>
+        <li><span lang="th"><b>บทเรียน:</b> ตรวจกติกา validation กับข้อมูลจริงตั้งแต่ต้น ยืนยัน URL จริงก่อนพิมพ์ QR และกรมธรรม์กลุ่มเปลี่ยนโมเดลข้อมูล</span><span lang="en"><b>Lessons:</b> test validation rules on real-shaped data early, confirm the production URL before printing a QR, and remember that group policies change the data model.</span></li>
+        <li><span lang="th">สร้างด้วยการพัฒนาแบบมี AI ช่วย (Claude) โดยฉันเป็นเจ้าของขอบเขต การตัดสินใจ และการตรวจรับ</span><span lang="en">Built with AI-assisted development (Claude); I owned scope, decisions and acceptance.</span></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section id="skills">
+  <h2><span lang="th">ทักษะ BA ที่ใช้จริง</span><span lang="en">BA skills in practice</span></h2>
+  <p class="sub"><span lang="th">ทุกข้อมีหลักฐานในผลงานด้านบน</span><span lang="en">Each one is backed by the case studies above.</span></p>
+  <div class="skillgrid">
+    <div class="skillrow"><b><span lang="th">หาความต้องการจริง</span><span lang="en">Finding the real need</span></b><span><span lang="th">เปลี่ยนคำขอ "QR ต่อตาราง" เป็น "ลูกค้าดูเฉพาะตารางของตัวเองได้ง่าย"</span><span lang="en">Turned "a QR per table" into "customers see only their own table, easily".</span></span></div>
+    <div class="skillrow"><b><span lang="th">วิเคราะห์กระบวนการ</span><span lang="en">Process analysis</span></b><span><span lang="th">แผนผัง as-is และ to-be แบบ BPMN, หาต้นเหตุของเคสหลุดและวันเริ่มคุ้มครองผิด</span><span lang="en">As-is and to-be BPMN maps, root cause of missed cases and wrong coverage dates.</span></span></div>
+    <div class="skillrow"><b><span lang="th">กติกาธุรกิจและข้อกำหนด</span><span lang="en">Business rules and requirements</span></b><span><span lang="th">BR-1 ถึง BR-4, FR และ NFR พร้อมที่มา ข้อสมมติ และข้อจำกัดของ IT</span><span lang="en">BR-1 to BR-4, FR and NFR lists with sources, assumptions and IT constraints.</span></span></div>
+    <div class="skillrow"><b><span lang="th">วิเคราะห์ทางเลือก</span><span lang="en">Options analysis</span></b><span><span lang="th">เทียบต้นทุน ความเสี่ยง และงานดูแล ก่อนลงมือสร้าง</span><span lang="en">Compared cost, risk and upkeep before building.</span></span></div>
+    <div class="skillrow"><b><span lang="th">ทดสอบและ UAT</span><span lang="en">Testing and UAT</span></b><span><span lang="th">ตรวจ run history ทีละขั้น และชุดทดสอบรวมกรมธรรม์กลุ่มและผู้ถือพาสปอร์ต</span><span lang="en">Step-by-step run-history checks, and test cases covering group policies and passport holders.</span></span></div>
+    <div class="skillrow"><b><span lang="th">จัดการผู้มีส่วนได้ส่วนเสีย</span><span lang="en">Stakeholders</span></b><span><span lang="th">ประสานรับประกัน การเงิน Sales Compliance และ IT เขียนสไลด์สำหรับอนุมัติและคู่มือแยกสำหรับทีมงาน</span><span lang="en">Worked with Underwriting, Finance, Sales, Compliance and IT; an approval deck and a separate admin guide.</span></span></div>
+    <div class="skillrow"><b><span lang="th">เครื่องมือ</span><span lang="en">Tools</span></b><span>Power Automate, Office Scripts, Power Query (M), Excel VBA, n8n, <span lang="th">SQL (กำลังเรียน)</span><span lang="en">SQL (in progress)</span>, Claude, ChatGPT, Gemini, Copilot</span></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2><span lang="th">ประสบการณ์ทำงาน</span><span lang="en">Experience</span></h2>
+  <div class="sub"></div>
+  <div>
+    <div class="job"><div class="when">Sep 2023 – <span lang="th">ปัจจุบัน</span><span lang="en">Present</span></div><div class="what"><b>Rabbit Life Insurance</b><span><span lang="th">Senior Underwriter และงานบริหารประกัน: สร้างชุดระบบอัตโนมัติ (SMS แจ้งเคส รายงาน E-App Bypass กระทบยอดการชำระเงิน รายงาน Compliance Risk และ SLA ขอประวัติทางการแพทย์) ดูแลโรงพยาบาลพันธมิตรใหม่ 30+ แห่งพร้อมเขียนคู่มือแนวทางการรับประกัน และเป็นวิทยากรอบรมตัวแทน</span><span lang="en">Senior Underwriter and insurance administration: built the automation suite (SMS notices, E-App Bypass reporting, payment reconciliation, compliance-risk and medical-record SLA reports), onboarded 30+ partner hospitals with an operating and underwriting guideline manual, and trained agents as a speaker.</span></span></div></div>
+    <div class="job"><div class="when">Apr 2020 – Aug 2023</div><div class="what"><b>Krungthai-AXA Life Insurance</b><span><span lang="th">Admin Cashless Officer: อนุมัติเคลม Cashless ตามอำนาจ ประสานลูกค้า ตัวแทน โบรกเกอร์ และโรงพยาบาล และทำรายงานผลงานรายวันและรายเดือน</span><span lang="en">Admin Cashless Officer: approved cashless claims within authority, coordinated customers, agents, brokers and hospitals, and produced daily and monthly reports.</span></span></div></div>
+    <div class="job"><div class="when">Feb 2016 – Mar 2020</div><div class="what"><b>Inter Partner Insurance</b><span><span lang="th">Administrative Officer: เตรียมเอกสารเคลมให้ครบถ้วนถูกต้อง และทำรายงานรายวัน</span><span lang="en">Administrative Officer: prepared complete, accurate claim documentation and daily reports.</span></span></div></div>
+    <div class="job"><div class="when">Jun 2014 – Dec 2015</div><div class="what"><b>Dhipaya Life Insurance</b><span><span lang="th">Underwriter Officer: ประเมินความเสี่ยงใบสมัครประกันชีวิตใหม่ และให้คำแนะนำเรื่องความคุ้มครองและเงื่อนไข</span><span lang="en">Underwriter Officer: assessed risk on new life applications and advised on coverage and conditions.</span></span></div></div>
+  </div>
+</section>
+
+<section id="education">
+  <h2><span lang="th">คุณวุฒิและใบรับรอง</span><span lang="en">Education and certificates</span></h2>
+  <div class="sub"></div>
+  <ul class="plain">
+    <li><span lang="th">FLMI Level 1, LOMA (ก.ย. 2022) และรายวิชา LOMA 281, 291, 302</span><span lang="en">FLMI Level 1, LOMA (Sep 2022), with LOMA 281, 291 and 302 courses</span></li>
+    <li>Google AI Essentials (2026)</li>
+    <li>Google Data Analytics: Foundations: Data, Data, Everywhere (2026)</li>
+    <li>Claude 101, Anthropic (2026)</li>
+    <li><span lang="th">ศิลปศาสตรบัณฑิต สาขานิเทศศาสตร์ มหาวิทยาลัยรามคำแหง</span><span lang="en">Bachelor of Arts, Mass Communication, Ramkhamhaeng University</span></li>
+    <li><span lang="th">ประกาศนียบัตรวิชาชีพ คอมพิวเตอร์ธุรกิจ วิทยาลัยบริหารธุรกิจกรุงเทพ (BBC)</span><span lang="en">Vocational Certificate, Business Computer, Bangkok Business College (BBC)</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap contact">
+    <p><b><span lang="th">ติดต่อ</span><span lang="en">Contact</span></b><br>
+      <a href="https://www.linkedin.com/in/phakkaporn">linkedin.com/in/phakkaporn</a> · phakkaporn.f@gmail.com · <span lang="th">กรุงเทพฯ</span><span lang="en">Bangkok, Thailand</span></p>
+    <p><span lang="th">ภาษา: ไทย (เจ้าของภาษา) อังกฤษ (ระดับทำงาน) · เรื่องเล่าทั้งหมดไม่ระบุชื่อลูกค้าและข้อมูลจริงของบริษัท</span><span lang="en">Languages: Thai (native), English (professional) · All stories are described without customer or company data.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var bTh = document.getElementById('btn-th');
+  var bEn = document.getElementById('btn-en');
+  function setLang(l, save) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    bTh.setAttribute('aria-pressed', String(l === 'th'));
+    bEn.setAttribute('aria-pressed', String(l === 'en'));
+    document.title = l === 'th' ? 'Pakaporn Fangtong Portfolio' : 'Pakaporn Fangtong Portfolio';
+    if (save) { try { localStorage.setItem('pf-lang', l); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'th', false);
+  bTh.addEventListener('click', function () { setLang('th', true); });
+  bEn.addEventListener('click', function () { setLang('en', true); });
+})();
+</script>
+</body>
+</html>
