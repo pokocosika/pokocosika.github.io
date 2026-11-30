@@ -84,6 +84,7 @@ h2 { font-family: var(--display); font-size: 28px; line-height: 1.2; margin: 0 0
 /* case cards */
 .case { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
 .case h3 { font-family: var(--display); font-size: 22px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance; }
+.case-role { margin: 8px 0 12px; font-size: 15px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; padding: 0; list-style: none; }
 .tags li { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
 .psr { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
@@ -146,16 +147,15 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
 <main class="wrap">
 
 <div class="hero">
-  <p class="eyebrow"><span lang="th">Business Analyst · งานประกันชีวิตและระบบอัตโนมัติ</span><span lang="en">Business Analyst · Insurance Operations &amp; Process Automation</span></p>
+  <p class="eyebrow"><span lang="th">Business Analysis · งานรับประกันชีวิตและสินไหม</span><span lang="en">Business Analysis · Life Insurance Operations</span></p>
   <h1>Pakaporn Fangtong</h1>
   <p class="lead">
-    <span lang="th">ประสบการณ์งานประกันชีวิตกว่า 10 ปี ทั้งงานพิจารณารับประกัน งานสินไหมแบบ Cashless และการดูแลโรงพยาบาลพันธมิตร ฉันมองหาจุดที่งานมือติดขัด ออกแบบกติกาธุรกิจร่วมกับผู้ใช้ แล้วสร้างระบบอัตโนมัติมาแทนที่ ด้วยเครื่องมือที่องค์กรมีอยู่แล้ว</span>
-    <span lang="en">Ten-plus years in life insurance across underwriting, cashless claims and hospital partner management. I find where manual work breaks, define the business rules with the people who use them, and replace the work with automation built on tools the company already has.</span>
+    <span lang="th">ประสบการณ์งานประกันชีวิตกว่า 10 ปี ทั้งงานพิจารณารับประกัน งานสินไหมแบบ Cashless และการดูแลโรงพยาบาลพันธมิตร ฉันวิเคราะห์ขั้นตอนงานและกรณียกเว้น กำหนดกติกาธุรกิจร่วมกับผู้ใช้ และทดสอบว่าระบบให้ผลตรงกับที่ทีมต้องการก่อนส่งมอบ</span>
+    <span lang="en">Ten-plus years in life insurance across underwriting, cashless claims and hospital partner management. I map workflows and exceptions, define business rules with users, and test whether the solution gives teams the results they need.</span>
   </p>
   <div class="stats">
-    <div class="stat"><b>98%</b><span lang="th">เวลางานประจำวันที่ลดลง (ประมาณ 4 ชั่วโมงเหลือ 4 นาที)</span><span lang="en">less daily processing time (about 4 hours to 4 minutes)</span></div>
-    <div class="stat"><b>~3,000</b><span lang="th">เคสต่อเดือนที่ระบบอัตโนมัติรองรับ</span><span lang="en">cases a month handled by the automations</span></div>
-    <div class="stat"><b>2–3 s</b><span lang="th">โหลดเคสทั้งรอบใน UW Assign (เดิมประมาณ 5 นาทีต่อ 5 เคส)</span><span lang="en">to load a whole round in UW Assign (was about 5 minutes for 5 cases)</span></div>
+    <div class="stat"><b>2</b><span lang="th">เคสค้างข้ามเดือนที่พบในการทดสอบ E-App Bypass</span><span lang="en">cross-month cases recovered in E-App Bypass testing</span></div>
+    <div class="stat"><b>2–3 s</b><span lang="th">เวลาโหลดเคสหนึ่งรอบใน UW Assign (เฉพาะขั้นโหลด)</span><span lang="en">UW Assign load time per round (loading only)</span></div>
     <div class="stat"><b>10+</b><span lang="th">ปีในธุรกิจประกันชีวิตและสุขภาพ</span><span lang="en">years in life and health insurance</span></div>
   </div>
 </div>
@@ -167,10 +167,11 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
   <!-- Case 1 -->
   <article class="case" id="case-eapp">
     <h3><span lang="th">1. รายงาน E-App Bypass ประจำวัน</span><span lang="en">1. Daily E-App Bypass report</span></h3>
+    <p class="case-role"><span lang="th"><b>บทบาทของฉัน:</b> กำหนดให้รายงานยึดวันที่บันทึกรับเงิน ไม่ใช่เดือนของไฟล์ และต้องแจ้งเมื่อไม่พบเคส จากนั้นตรวจผลด้วยกรณีค้างข้ามเดือน</span><span lang="en"><b>My role:</b> I defined the reporting rules: use the recorded payment date rather than the file month, and report zero cases explicitly. I then tested the cross-month scenario.</span></p>
     <ul class="tags"><li>Power Automate</li><li>Office Scripts</li><li>Excel</li><li>Business rules</li></ul>
     <div class="psr">
       <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
-        <p><span lang="th">ทีมรับประกันภัยต้องหาเองทุกวันว่าเคสไหนที่ลูกค้ายังไม่ชำระเบี้ยตอนส่งใบสมัคร ฝ่ายการเงินคีย์เงินเข้าระบบแล้ว ข้อมูลอยู่ในไฟล์หลายชีตและหลายเดือน เคสหลุดทำให้วันเริ่มคุ้มครองผิด ซึ่งกระทบมูลค่าเวนคืน วันขาดอายุ และระยะเวลารอคอยในการเคลม</span><span lang="en">Underwriting searched by hand each day for deferred-payment cases that Finance had paid, across a file with many sheets and months of backlog. A missed case meant a wrong coverage start date, which flows into cash value, lapse date and claim waiting periods.</span></p></div>
+        <p><span lang="th">ทีมรับประกันภัยต้องหาเองทุกวันว่าเคสไหนที่ลูกค้ายังไม่ชำระเบี้ยตอนส่งใบสมัคร ฝ่ายการเงินคีย์เงินเข้าระบบแล้ว ข้อมูลอยู่ในไฟล์หลายชีตและหลายเดือน เคสหลุดทำให้วันเริ่มคุ้มครองผิด ซึ่งกระทบมูลค่าเวนคืน วันขาดอายุ และระยะเวลารอคอยในการเคลม</span><span lang="en">Underwriting searched by hand each day for deferred-payment cases that Finance had recorded as received, across multiple sheets and months. A missed case meant a wrong coverage start date, which can affect cash value, the lapse date and claim waiting periods.</span></p></div>
       <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
         <p><span lang="th">Cloud flow ใน Power Automate ทำงานทุกวัน 17.00 น. ใช้ Office Script อ่านไฟล์ของฝ่ายบัญชี กรองเคสที่รับเงินวันนั้น แล้วส่งอีเมลสรุปถึงทีม โดยไม่ต้องซื้อซอฟต์แวร์เพิ่ม และไม่เพิ่มงานให้ฝ่ายบัญชี</span><span lang="en">A Power Automate cloud flow runs every day at 17:00. An Office Script reads Finance's file, keeps the cases paid that day and emails the summary to the team. No new software, and no extra work for Finance.</span></p></div>
       <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
@@ -198,6 +199,7 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
   <!-- Case 2 -->
   <article class="case" id="case-assign">
     <h3><span lang="th">2. UW Assign ระบบแจกเคสและบาลานซ์ภาระงาน</span><span lang="en">2. UW Assign, case assignment and workload balancing</span></h3>
+    <p class="case-role"><span lang="th"><b>บทบาทของฉัน:</b> กำหนดน้ำหนักงานและความจุต่อคน ออกแบบให้ผู้แจกงานปรับข้อเสนอของระบบได้ และกำหนดให้บันทึกการมอบหมายเพื่อตรวจย้อนหลัง</span><span lang="en"><b>My role:</b> I defined workload weights and capacity rules, kept the final assignment with the dispatcher, and specified an audit trail.</span></p>
     <ul class="tags"><li>Web app</li><li>Role-based access</li><li>Audit log</li><li>PDPA</li></ul>
     <div class="psr">
       <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
@@ -205,14 +207,14 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
       <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
         <p><span lang="th">เว็บแอปในเครือข่ายบริษัท คลิกเดียวโหลดเคสใหม่ของรอบ ใช้กติกาน้ำหนักงาน (หน่วยงานตามประเภท ความจุต่อคน เคส Voice และ Memo) เสนอผู้รับเคส ผู้แจกงานแก้ได้ทุกข้อเสนอ และระบบบันทึกทุกการมอบหมาย</span><span lang="en">An intranet web app loads a round's new cases in one click, applies weighted workload rules (job-type units, capacity per person, voice and memo ownership) to suggest an underwriter, lets the Assigner override any suggestion, and logs every assignment.</span></p></div>
       <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
-        <p><span lang="th">โหลดทั้งรอบใน 2–3 วินาที ไม่ว่ามี 5 หรือ 10 เคส (เดิมประมาณ 5 นาทีสำหรับ 5 เคส) ภาระงานกระจายตามกติกา ทุกการมอบหมายตรวจย้อนได้ และออกสรุปรายเดือนเป็น Excel ได้</span><span lang="en">A round loads in 2–3 seconds whether it has 5 or 10 cases (about 5 minutes for 5 before). Workload follows rules, every assignment is traceable, and the monthly summary exports to Excel.</span></p></div>
+        <p><span lang="th">โหลดเคสหนึ่งรอบใช้ 2–3 วินาทีในตัวอย่างรอบที่มี 5 และ 10 เคส ตัวเลขนี้ไม่รวมการทบทวนข้อเสนอหรือยืนยันการมอบหมาย ระบบบันทึกการมอบหมายและส่งออกสรุปรายเดือนเป็น Excel ได้</span><span lang="en">Loading took 2–3 seconds in example rounds of 5 and 10 cases. This excludes reviewing suggestions and confirming assignments. The tool logs assignments and exports a monthly Excel summary.</span></p></div>
     </div>
     <details>
       <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
       <ul>
         <li><span lang="th"><b>กติกาเป็นค่าตั้ง:</b> หน่วยงาน ความจุ รอบ วันหยุด และลำดับอนุมัติ แก้ได้โดยผู้แจกงาน ไม่ต้องสร้างใหม่</span><span lang="en"><b>Rules as settings:</b> units, capacity, rounds, holidays and approval order are editable by the Assigner, with no rebuild.</span></li>
         <li><span lang="th"><b>สิทธิ์ตามบทบาท:</b> ผู้รับประกันดูได้อย่างเดียว การแจกงานและตั้งค่าถูกบล็อกที่ฝั่งเซิร์ฟเวอร์ ไม่ใช่แค่ซ่อนปุ่ม</span><span lang="en"><b>Roles:</b> underwriters get read-only views; assigning and settings are blocked on the server, not just hidden.</span></li>
-        <li><span lang="th"><b>ความเป็นส่วนตัว:</b> ไม่อ่านเลขบัตรประชาชน ไม่เก็บข้อมูลส่วนบุคคลจากไฟล์ บันทึกทุกการล็อกอินและการกระทำ และล้างชื่อลูกค้าเก่าได้ตามกำหนด</span><span lang="en"><b>Privacy:</b> national ID numbers are not read, personal data from the extract is not stored, every login and action is logged, and old names can be cleared on a schedule.</span></li>
+        <li><span lang="th"><b>ความเป็นส่วนตัว:</b> ระบบไม่อ่านเลขบัตรประชาชน บันทึกการเข้าสู่ระบบและการดำเนินการ และมีฟังก์ชันล้างชื่อลูกค้าเก่าตามกำหนด</span><span lang="en"><b>Privacy:</b> the tool does not read national ID numbers, logs sign-ins and actions, and supports scheduled removal of older customer names.</span></li>
         <li><span lang="th"><b>เอกสาร:</b> คู่มือผู้ใช้ 17 หน้าพร้อมตารางแก้ปัญหา และเขียนข้อจำกัดไว้ชัด เช่น ระบบแยกเคส Voice เองไม่ได้ ต้องให้ผู้แจกงานปรับประเภทด้วยมือ</span><span lang="en"><b>Documentation:</b> a 17-page manual with a troubleshooting table, and known limits written down, such as voice-file cases needing a manual job-type change.</span></li>
         <li><span lang="th"><b>บทเรียน:</b> เครื่องมือที่คนใช้ทุกวันต้องมีกติกา สิทธิ์ และข้อจำกัดเขียนไว้ เพื่อให้คนอื่นใช้และแก้ต่อได้อย่างปลอดภัย</span><span lang="en"><b>Lesson:</b> a tool people rely on daily needs its rules, permissions and limits written down so others can use and change it safely.</span></li>
       </ul>
@@ -221,30 +223,31 @@ footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top:
 
   <!-- Case 3 -->
   <article class="case" id="case-benefit">
-    <h3><span lang="th">3. ระบบตรวจสอบตารางผลประโยชน์กรมธรรม์ (QR เดียว ยืนยันตัวตนก่อนดู)</span><span lang="en">3. Secure policy benefit table lookup (one QR, identity check first)</span></h3>
-    <ul class="tags"><li>Requirements</li><li>Options analysis</li><li>Static site</li><li>Web Crypto</li><li>UAT</li></ul>
+    <h3><span lang="th">3. ต้นแบบค้นหาตารางผลประโยชน์กรมธรรม์ผ่าน QR เดียว</span><span lang="en">3. Policy Benefit Lookup Prototype</span></h3>
+    <p class="case-role"><span lang="th"><b>บทบาทของฉัน:</b> ทบทวนคำขอ QR แยกทุกตาราง เปรียบเทียบทางเลือก ทดสอบต้นแบบด้วยข้อมูลจำลอง และสรุปความเสี่ยงที่ต้องให้ IT พิจารณา</span><span lang="en"><b>My role:</b> I reframed the request for one QR per table, compared options, tested the prototype with mock data, and documented risks for IT to review.</span></p>
+    <ul class="tags"><li>Requirements</li><li>Options analysis</li><li>Static site</li><li>Mock-data testing</li></ul>
     <div class="psr">
       <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
         <p><span lang="th">ธุรกิจขอ QR แยกต่อตารางผลประโยชน์ ซึ่งเพิ่มงานไม่สิ้นสุด ไม่มีการยืนยันตัวตน ใครได้ QR ก็เปิดได้ และ IT อนุญาตเฉพาะโฟลเดอร์แบบอ่านอย่างเดียว ไม่มีโค้ดฝั่งเซิร์ฟเวอร์ ความต้องการจริงคือลูกค้าดูตารางของตัวเองได้ง่าย และคนอื่นดูไม่ได้</span><span lang="en">The business asked for one QR code per benefit table. That means endless link work, no identity check (anyone holding the QR can open it), and IT only allows a read-only static folder with no server code. The real need: customers see their own table easily, and nobody else can.</span></p></div>
       <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
-        <p><span lang="th">เปรียบเทียบ 2 ทางเลือก แล้วเสนอ QR เดียวทั้งระบบ พร้อมยืนยันตัวตน (เลขกรมธรรม์กับเลขท้ายบัตร 4 ตัว หรือเลขบัตรกับชื่อสกุล) การตรวจทำในเบราว์เซอร์ รายชื่อสมาชิกถูกเข้ารหัส (PBKDF2 และ AES-GCM) ไม่มีรายชื่อที่อ่านออกบนเซิร์ฟเวอร์ และตารางแสดงเป็นภาพมีลายน้ำ</span><span lang="en">I compared two options and recommended one QR for the whole system plus identity verification (policy number with the last 4 ID characters, or ID with name). The check runs in the browser, the member list is encrypted (PBKDF2 and AES-GCM) so no readable list sits on the server, and tables show as watermarked images.</span></p></div>
+        <p><span lang="th">เสนอให้ใช้ QR เดียวและให้ผู้ใช้กรอกข้อมูลก่อนค้นหาในหน้าต้นแบบ การตรวจในเบราว์เซอร์ไม่ใช่การควบคุมสิทธิ์ฝั่งเซิร์ฟเวอร์</span><span lang="en">I proposed one QR code and a matching step in the prototype. Browser-side matching does not enforce access control on the server.</span></p></div>
       <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
-        <p><span lang="th">ผ่านการทดสอบด้วยข้อมูลจำลอง เพิ่มตารางใหม่เหลือแค่ใส่ PDF แล้วสร้างดัชนีใหม่ ส่งมอบหน้าค้นหาแบบมือถือภาษาไทย เครื่องมือสร้างดัชนีแบบออฟไลน์ QR เดียว คู่มือผู้ดูแล และสไลด์สำหรับผู้มีส่วนได้ส่วนเสีย 12 หน้า พร้อมรายการความเสี่ยงที่ส่งต่อให้ IT</span><span lang="en">Passed testing on mock data. Adding a table is now "drop in a PDF and rebuild the index". Delivered: a Thai mobile search page, an offline index builder, one QR code, an admin guide and a 12-slide stakeholder deck, with open risks handed to IT.</span></p></div>
+        <p><span lang="th">ผ่านการทดสอบด้วยข้อมูลจำลอง ไม่ใช่การรับรองพร้อมใช้งานจริง เพิ่มตารางใหม่เหลือแค่ใส่ PDF แล้วสร้างดัชนีใหม่ ส่งมอบหน้าค้นหาแบบมือถือภาษาไทย เครื่องมือสร้างดัชนีแบบออฟไลน์ QR เดียว คู่มือผู้ดูแล และสไลด์สำหรับผู้มีส่วนได้ส่วนเสีย 12 หน้า พร้อมรายการความเสี่ยงที่ส่งต่อให้ IT</span><span lang="en">Passed mock-data tests; this does not establish production readiness. Adding a table is now "drop in a PDF and rebuild the index". Delivered: a Thai mobile search page, an offline index builder, one QR code, an admin guide and a 12-slide stakeholder deck, with open risks handed to IT.</span></p></div>
     </div>
     <details>
       <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
       <div class="tablewrap"><table>
-        <thead><tr><th><span lang="th">เกณฑ์</span><span lang="en">Criterion</span></th><th><span lang="th">A: QR ตรงไปทุกตาราง</span><span lang="en">A: QR per table</span></th><th><span lang="th">B: QR เดียว + ยืนยันตัวตน</span><span lang="en">B: one QR + verification</span></th></tr></thead>
+        <thead><tr><th><span lang="th">เกณฑ์</span><span lang="en">Criterion</span></th><th><span lang="th">A: QR ตรงไปทุกตาราง</span><span lang="en">A: QR per table</span></th><th><span lang="th">B: QR เดียว + ตรวจข้อมูลในหน้าค้นหา</span><span lang="en">B: one QR + matching step</span></th></tr></thead>
         <tbody>
           <tr><td><span lang="th">จำนวน QR ที่ต้องดูแล</span><span lang="en">QR codes to manage</span></td><td><span lang="th">เพิ่มไม่สิ้นสุด</span><span lang="en">Grows without end</span></td><td><span lang="th">1 อันทั้งระบบ</span><span lang="en">One for the system</span></td></tr>
-          <tr><td><span lang="th">ใครเปิดตารางได้</span><span lang="en">Who can open a table</span></td><td><span lang="th">ใครถือ QR ก็ได้</span><span lang="en">Anyone holding the QR</span></td><td><span lang="th">เฉพาะคนที่กรอกข้อมูลตรงกัน</span><span lang="en">Only someone entering matching data</span></td></tr>
-          <tr><td><span lang="th">ความเสี่ยงข้อมูลรั่ว</span><span lang="en">Data-leak risk</span></td><td><span lang="th">สูง</span><span lang="en">High</span></td><td><span lang="th">ต่ำกว่า ส่วนที่เหลือส่งต่อ IT</span><span lang="en">Lower; remaining gaps to IT</span></td></tr>
+          <tr><td><span lang="th">การเปิดจากหน้าค้นหา</span><span lang="en">Access through the lookup page</span></td><td><span lang="th">ใครถือ QR ก็ได้</span><span lang="en">Anyone holding the QR</span></td><td><span lang="th">หน้าค้นหาต้องกรอกข้อมูลตรงกัน แต่ไม่ควบคุมการเปิด PDF โดยตรง</span><span lang="en">The page checks for a match but does not control direct PDF access</span></td></tr>
+          <tr><td><span lang="th">ความเสี่ยงข้อมูลรั่ว</span><span lang="en">Data-leak risk</span></td><td><span lang="th">สูง</span><span lang="en">High</span></td><td><span lang="th">มีข้อจำกัดด้านสิทธิ์เข้าถึง ต้องให้ IT ประเมินก่อนใช้ข้อมูลจริง</span><span lang="en">IT must assess access-control gaps before use with real data</span></td></tr>
           <tr><td><span lang="th">ตรงข้อจำกัดของ IT</span><span lang="en">Fits IT constraint</span></td><td><span lang="th">ใช่</span><span lang="en">Yes</span></td><td><span lang="th">ใช่ ทำงานในเบราว์เซอร์ทั้งหมด</span><span lang="en">Yes, runs fully in the browser</span></td></tr>
         </tbody></table></div>
       <ul>
         <li><span lang="th">ปรับข้อกำหนดเดิม: การค้นด้วยเลขกรมธรรม์อย่างเดียวไม่ปลอดภัย เพราะเลขเรียงลำดับเดาง่าย จึงเพิ่มการถามเลขท้ายบัตร 4 ตัว</span><span lang="en">Changed the brief: searching by policy number alone is unsafe because numbers run in sequence, so the last 4 ID characters are required too.</span></li>
         <li><span lang="th">ข้อความผิดพลาดเดียวกันทุกกรณี จึงไม่บอกว่าช่องไหนผิดหรือมีกรมธรรม์นั้นหรือไม่</span><span lang="en">One generic error message, so it never reveals which field was wrong or whether a policy exists.</span></li>
-        <li><span lang="th"><b>UAT พบ 2 เรื่อง แก้ภายในวัน:</b> กติกาตรวจเลขบัตรทำให้ข้อมูลทดสอบ 15 รายค้นไม่ได้เลย จึงถอดออก (ไม่เพิ่มความปลอดภัย และข้อมูลจริงก็ผิดได้) และรองรับพาสปอร์ตแทน อีกเรื่องคือ QR ชี้ผิดที่อยู่ จึงสร้างใหม่และตรวจด้วยตัวถอดรหัส QR ก่อนส่งมอบ</span><span lang="en"><b>UAT found 2 issues, both fixed the same day:</b> the ID check-digit rule blocked all 15 mock members, so I removed it (no security gain, and real data can fail it) and added passport support. The QR pointed to the wrong address, so I regenerated it and verified it with a QR decoder.</span></li>
+        <li><span lang="th"><b>การทดสอบด้วยข้อมูลจำลองพบ 2 เรื่อง แก้ภายในวัน:</b> กติกาตรวจเลขบัตรทำให้ข้อมูลทดสอบ 15 รายค้นไม่ได้เลย จึงถอดออก (ไม่เพิ่มความปลอดภัย และข้อมูลจริงก็ผิดได้) และรองรับพาสปอร์ตแทน อีกเรื่องคือ QR ชี้ผิดที่อยู่ จึงสร้างใหม่และตรวจด้วยตัวถอดรหัส QR ก่อนส่งมอบ</span><span lang="en"><b>Mock-data testing found two issues, both fixed the same day:</b> the ID check-digit rule blocked all 15 mock members, so I removed it (no security gain, and real data can fail it) and added passport support. The QR pointed to the wrong address, so I regenerated it and verified it with a QR decoder.</span></li>
         <li><span lang="th"><b>ความเสี่ยงที่เขียนไว้พร้อมเจ้าของ:</b> เปิด PDF ตรงจาก URL ได้ (IT), ภาพหน้าจอกันไม่ได้ (ธุรกิจยอมรับ มีลายน้ำ), การล็อกเอาต์อยู่ในเบราว์เซอร์ ระยะยาวย้ายไป API ฝั่งเซิร์ฟเวอร์ (IT) ฉันไม่นำเสนอว่าปลอดภัยสมบูรณ์</span><span lang="en"><b>Risks written down with owners:</b> a PDF opens directly by URL (IT), screenshots cannot be prevented (accepted by the business, watermarked), the lockout lives in the browser so long term verification moves to a server API (IT). I did not present it as fully secure.</span></li>
         <li><span lang="th"><b>บทเรียน:</b> ตรวจกติกา validation กับข้อมูลจริงตั้งแต่ต้น ยืนยัน URL จริงก่อนพิมพ์ QR และกรมธรรม์กลุ่มเปลี่ยนโมเดลข้อมูล</span><span lang="en"><b>Lessons:</b> test validation rules on real-shaped data early, confirm the production URL before printing a QR, and remember that group policies change the data model.</span></li>
         <li><span lang="th">สร้างด้วยการพัฒนาแบบมี AI ช่วย (Claude) โดยฉันเป็นเจ้าของขอบเขต การตัดสินใจ และการตรวจรับ</span><span lang="en">Built with AI-assisted development (Claude); I owned scope, decisions and acceptance.</span></li>
