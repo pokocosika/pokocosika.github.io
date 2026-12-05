@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation System · Pakaporn Fangtong</title>
+<meta name="description" content="Case study: underwriting operations automation built on Microsoft 365 (Power Automate, Office Scripts, VBA, Power Query).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm reading column, ledger-style rows for facts, case cards that show problem / solution / result at rest */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #55627a;
+  --line: #d9dfe8;
+  --accent: #0e6574;
+  --accent-soft: #dff0f2;
+  --mark: #b45f06;
+  --display: "Bricolage Grotesque", "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1624; --surface: #172033; --ink: #e8edf6; --muted: #9aa8c0;
+    --line: #2a3650; --accent: #5cc3d3; --accent-soft: #15333b; --mark: #f0a24a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1624; --surface: #172033; --ink: #e8edf6; --muted: #9aa8c0;
+  --line: #2a3650; --accent: #5cc3d3; --accent-soft: #15333b; --mark: #f0a24a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.7;
+}
+html[data-lang="th"] [lang="en"] { display: none !important; }
+html[data-lang="en"] [lang="th"] { display: none !important; }
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 700; letter-spacing: .01em; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.toggle button {
+  font: inherit; font-size: 13px; font-weight: 600; border: 0; background: transparent; color: var(--muted);
+  padding: 6px 14px; cursor: pointer; min-height: 34px;
+}
+.toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .toggle button[aria-pressed="true"] { color: #0f1624; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toggle button[aria-pressed="true"] { color: #0f1624; } }
+
+/* hero */
+.hero { padding: 56px 0 36px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+h1 { font-family: var(--display); font-size: clamp(36px, 7vw, 60px); line-height: 1.08; margin: 0 0 16px; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.stat { padding: 18px 20px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-family: var(--display); font-size: 34px; line-height: 1.1; color: var(--mark); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
+@media (max-width: 560px) { .stat { border-right: 0; border-bottom: 1px solid var(--line); } .stat:last-child { border-bottom: 0; } }
+
+/* sections */
+section { padding: 36px 0; }
+h2 { font-family: var(--display); font-size: 28px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 64ch; }
+
+/* case cards */
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+.case h3 { font-family: var(--display); font-size: 22px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance; }
+.case-role { margin: 8px 0 12px; font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; padding: 0; list-style: none; }
+.tags li { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.psr { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 720px) { .psr { grid-template-columns: repeat(3, 1fr); } }
+.psr div { border-top: 3px solid var(--line); padding-top: 8px; }
+.psr div.r { border-top-color: var(--mark); }
+.psr div.p { border-top-color: var(--muted); }
+.psr div.s { border-top-color: var(--accent); }
+.psr h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.psr p { margin: 0; font-size: 15px; }
+details { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+details ul { margin: 8px 0 4px; padding-left: 20px; }
+details li { margin-bottom: 6px; font-size: 15px; }
+.tablewrap { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 460px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* skills */
+.skillgrid { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.skillrow { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.skillrow:last-child { border-bottom: 0; }
+.skillrow b { color: var(--accent); }
+@media (min-width: 720px) { .skillrow { grid-template-columns: 200px 1fr; gap: 20px; } }
+
+/* experience */
+.job { display: grid; grid-template-columns: 1fr; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.job:last-child { border-bottom: 0; }
+.job .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.job .what b { display: block; }
+.job .what span { color: var(--muted); font-size: 15px; }
+@media (min-width: 720px) { .job { grid-template-columns: 170px 1fr; } }
+
+ul.plain { padding-left: 20px; margin: 0; }
+ul.plain li { margin-bottom: 6px; }
+footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 20px; }
+.contact a { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* page-specific */
+a.back { color: var(--ink); text-decoration: none; }
+a.back:hover { color: var(--accent); }
+h3.mini { font-family: var(--display); font-size: 20px; margin: 28px 0 12px; }
+.arch { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: stretch; }
+@media (min-width: 760px) { .arch { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; } }
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.node.accent { background: var(--accent-soft); border-color: var(--accent); }
+.node h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.node ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.node li { margin-bottom: 2px; }
+.arrow { align-self: center; justify-self: center; color: var(--muted); font-size: 22px; line-height: 1; }
+@media (max-width: 759px) { .arrow { transform: rotate(90deg); } }
+table.cat td:first-child { font-weight: 600; width: 32%; }
+table.cat td:last-child { color: var(--muted); white-space: nowrap; font-size: 13px; }
+table.cat tr.grp td { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .04em; white-space: normal; width: auto; }
+.note { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+@media (max-width: 640px) {
+  table.cat { min-width: 0; }
+  table.cat thead { display: none; }
+  table.cat, table.cat tbody, table.cat tr, table.cat td { display: block; width: auto !important; }
+  table.cat tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.cat td { border: 0; padding: 2px 10px; white-space: normal !important; }
+  table.cat tr.grp { padding: 0; }
+  table.cat tr.grp td { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand back" href="index.html">← P. Fangtong</a>
+    <nav aria-label="sections">
+      <a href="#overview"><span lang="th">ภาพรวม</span><span lang="en">Overview</span></a>
+      <a href="#principles"><span lang="th">หลักการ</span><span lang="en">Principles</span></a>
+      <a href="#catalog"><span lang="th">รายการงาน</span><span lang="en">Catalog</span></a>
+      <a href="#deep"><span lang="th">เจาะลึก</span><span lang="en">Deep dives</span></a>
+    </nav>
+    <div class="toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-th" aria-pressed="true">ไทย</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <p class="eyebrow"><span lang="th">Case study · ระบบอัตโนมัติงานพิจารณารับประกันภัย</span><span lang="en">Case study · Underwriting operations automation</span></p>
+  <h1>Automation System</h1>
+  <p class="lead">
+    <span lang="th">ชุดงานอัตโนมัติที่ฉันวิเคราะห์ ออกแบบ และสร้างให้ทีมพิจารณารับประกันภัย เพื่อเลิกงานค้นหา คัดลอก และส่งอีเมลด้วยมือทุกวัน ทั้งหมดใช้เครื่องมือ Microsoft 365 ที่บริษัทมีอยู่แล้ว ไม่ต้องตั้งโครงการ IT ใหม่</span>
+    <span lang="en">A set of automations I analysed, designed and built for an underwriting team, to stop daily manual look-ups, copy-paste and hand-written emails. Everything runs on the Microsoft 365 tools the company already had, with no new IT project.</span>
+  </p>
+  <div class="stats">
+    <div class="stat"><b>13</b><span><span lang="th">งานอัตโนมัติและเครื่องมือหน้างาน</span><span lang="en">automations and desk tools</span></span></div>
+    <div class="stat"><b>0</b><span><span lang="th">ซอฟต์แวร์ที่ต้องซื้อเพิ่ม</span><span lang="en">new software purchased</span></span></div>
+    <div class="stat"><b>5</b><span><span lang="th">ฝ่ายที่ได้รับรายงานหรือการแจ้งเตือน</span><span lang="en">teams receiving reports or alerts</span></span></div>
+  </div>
+</div>
+
+<section id="overview">
+  <h2><span lang="th">ปัญหาร่วมของทุกงาน</span><span lang="en">The shared problem</span></h2>
+  <p class="sub"><span lang="th">แต่ละงานเริ่มจากเรื่องเล็ก แต่มีรูปแบบเดียวกัน</span><span lang="en">Each task started small, but they shared one pattern.</span></p>
+  <div class="psr">
+    <div class="p"><h4><span lang="th">ข้อมูลกระจาย</span><span lang="en">Scattered data</span></h4>
+      <p><span lang="th">ข้อมูลอยู่ในไฟล์ Excel หลายฝ่าย บนไดรฟ์เครือข่ายและ SharePoint แต่ละฝ่ายเปลี่ยนคอลัมน์และชื่อไฟล์ได้เอง</span><span lang="en">Data lived in Excel files owned by different teams, on network drives and SharePoint, and each team could change columns and file names.</span></p></div>
+    <div class="s"><h4><span lang="th">งานซ้ำด้วยมือ</span><span lang="en">Manual repetition</span></h4>
+      <p><span lang="th">ทุกวันต้องเปิดไฟล์ ค้นเลขกรมธรรม์ นับเคส คัดลอกลงอีเมล และจำรอบเวลาส่งเอง</span><span lang="en">Every day someone opened files, searched policy numbers, counted cases, pasted into emails and remembered send times.</span></p></div>
+    <div class="r"><h4><span lang="th">ความเสี่ยง</span><span lang="en">Risk</span></h4>
+      <p><span lang="th">เคสหลุด ส่งผิดรอบ ส่งซ้ำ หรือไม่ส่งเลยโดยไม่มีใครรู้ ซึ่งกระทบตัวแทน ลูกค้า และวันเริ่มคุ้มครอง</span><span lang="en">Missed cases, wrong-round or duplicate sends, or silent failures, affecting agents, customers and coverage dates.</span></p></div>
+  </div>
+
+  <h3 class="mini"><span lang="th">โครงสร้างระบบ</span><span lang="en">How the pieces fit</span></h3>
+  <div class="arch" role="list">
+    <div class="node" role="listitem"><h4><span lang="th">แหล่งข้อมูล</span><span lang="en">Sources</span></h4>
+      <ul><li><span lang="th">Excel ของฝ่ายบัญชี / IT / ทีม</span><span lang="en">Finance, IT and team Excel files</span></li><li><span lang="th">โฟลเดอร์ใบสมัครบนไดรฟ์เครือข่าย</span><span lang="en">Application folders on network drives</span></li><li><span lang="th">กล่องอีเมลกลางของทีม</span><span lang="en">Team shared mailbox</span></li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node" role="listitem"><h4><span lang="th">ประมวลผล</span><span lang="en">Processing</span></h4>
+      <ul><li>Office Scripts</li><li>Excel VBA</li><li>Power Query (M)</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node accent" role="listitem"><h4>Power Automate</h4>
+      <ul><li><span lang="th">ตั้งเวลา (รายวัน / รายเดือน)</span><span lang="en">Scheduled (daily / monthly)</span></li><li><span lang="th">Webhook จากปุ่มใน Excel</span><span lang="en">Webhook from an Excel button</span></li><li><span lang="th">เมื่อมีอีเมลเข้า</span><span lang="en">On incoming email</span></li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node" role="listitem"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Outputs</span></h4>
+      <ul><li><span lang="th">อีเมลรายงานถึงทีม</span><span lang="en">Report emails to teams</span></li><li><span lang="th">แจ้งเตือนใน Teams</span><span lang="en">Teams alerts</span></li><li><span lang="th">ไฟล์ SMS / รายงาน Excel</span><span lang="en">SMS files and Excel reports</span></li><li><span lang="th">Log การส่ง</span><span lang="en">Send logs</span></li></ul></div>
+  </div>
+</section>
+
+<section id="principles">
+  <h2><span lang="th">หลักการออกแบบที่ใช้ทุกงาน</span><span lang="en">Design principles used everywhere</span></h2>
+  <p class="sub"><span lang="th">กติกาเหล่านี้มาจากปัญหาจริงที่เจอระหว่างทำ ไม่ใช่ทฤษฎี</span><span lang="en">These rules came from real problems met along the way, not theory.</span></p>
+  <div class="skillgrid">
+    <div class="skillrow"><b><span lang="th">ใช้ของที่มีอยู่</span><span lang="en">Use what exists</span></b><span><span lang="th">สร้างบน Microsoft 365 ที่บริษัทมีอยู่แล้ว ไม่ซื้อซอฟต์แวร์ ไม่เพิ่มงานให้ฝ่ายต้นทาง</span><span lang="en">Built on the company's existing Microsoft 365; no purchases and no extra work for source teams.</span></span></div>
+    <div class="skillrow"><b><span lang="th">หาคอลัมน์จากชื่อหัว</span><span lang="en">Columns by header name</span></b><span><span lang="th">สคริปต์อ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตำแหน่ง เพื่อให้ฝ่ายอื่นเพิ่มหรือลดคอลัมน์ได้โดยระบบไม่พัง</span><span lang="en">Scripts find columns by header name, not position, so other teams can reshape their files without breaking anything.</span></span></div>
+    <div class="skillrow"><b><span lang="th">0 เคส ต้องบอกว่า 0</span><span lang="en">Zero means "0"</span></b><span><span lang="th">วันที่ไม่มีเคส อีเมลต้องแจ้งว่า 0 ไม่ใช่เงียบ เพื่อแยก "ไม่มีเคส" ออกจาก "ระบบไม่ทำงาน"</span><span lang="en">On a day with no cases the email says 0, never silence, so "no cases" is distinguishable from "broken".</span></span></div>
+    <div class="skillrow"><b><span lang="th">ตรวจก่อนส่ง</span><span lang="en">Validate before sending</span></b><span><span lang="th">นับเทียบก่อนส่งทุกครั้ง เช่น จำนวนโฟลเดอร์ = จำนวนในรายงาน หรือ รายการ = ไฟล์ที่พบ = ไฟล์แนบ ถ้าไม่ตรง หยุดส่งแล้วแจ้งเตือนใน Teams</span><span lang="en">Counts are reconciled before every send (folders = report rows; records = files found = attachments). On mismatch, nothing is sent and Teams is alerted.</span></span></div>
+    <div class="skillrow"><b><span lang="th">กันส่งซ้ำ</span><span lang="en">No duplicate sends</span></b><span><span lang="th">ทุกการส่งมี Batch ID หรือไฟล์บันทึกรอบที่ส่งแล้ว ระบบถามก่อนส่งซ้ำ และใช้บันทึกนี้ตรวจย้อนหลังได้</span><span lang="en">Every send writes a batch ID or sent-marker; the system asks before resending, and the record doubles as an audit trail.</span></span></div>
+    <div class="skillrow"><b><span lang="th">วันที่และเวลาไทย</span><span lang="en">Thai dates and time</span></b><span><span lang="th">รองรับ พ.ศ. และ ค.ศ. จากค่าจริงของเซลล์ ใช้เวลาไทย (UTC+7) และปฏิทินวันหยุดบริษัท กันวันคลาดเคลื่อน</span><span lang="en">Handles Buddhist-era and Gregorian dates from real cell values, Thai time (UTC+7) and the company holiday calendar, to avoid off-by-one days.</span></span></div>
+    <div class="skillrow"><b><span lang="th">ทดสอบกับตัวเองก่อน</span><span lang="en">Test on myself first</span></b><span><span lang="th">ช่วงทดสอบส่งถึงตัวเองเท่านั้น สร้างเวอร์ชันใหม่ข้างตัวที่ใช้งานอยู่ ไม่แก้ของจริงตรงๆ และเปลี่ยนไปใช้เมื่อผลตรวจผ่าน</span><span lang="en">Test runs go to me only; new versions are built beside live ones, never edited in place, and switched over once results check out.</span></span></div>
+    <div class="skillrow"><b><span lang="th">ข้อมูลส่วนบุคคล</span><span lang="en">Personal data</span></b><span><span lang="th">ลดคอลัมน์ข้อมูลอ่อนไหวในอีเมล ไม่คัดลอกข้อมูลลูกค้าออกนอกระบบที่กำหนด ตามแนวทาง PDPA</span><span lang="en">Fewer sensitive columns in emails and no copies of customer data outside approved systems, in line with PDPA.</span></span></div>
+  </div>
+</section>
+
+<section id="catalog">
+  <h2><span lang="th">รายการงานในระบบ</span><span lang="en">What is in the system</span></h2>
+  <p class="sub"><span lang="th">จัดกลุ่มตามประโยชน์ที่ทีมได้รับ</span><span lang="en">Grouped by what the team gets out of it.</span></p>
+  <div class="tablewrap"><table class="cat">
+    <thead><tr><th><span lang="th">งาน</span><span lang="en">Automation</span></th><th><span lang="th">ทำอะไร</span><span lang="en">What it does</span></th><th><span lang="th">เทคโนโลยี</span><span lang="en">Tech</span></th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3"><span lang="th">รายงานประจำวันและรายเดือน</span><span lang="en">Daily and monthly reports</span></td></tr>
+      <tr><td><span lang="th">รายงานจำนวนใบสมัคร E-App (WEB) และ Internet Sale รายรอบ</span><span lang="en">E-App (WEB) and Internet Sale per-round counts</span></td><td><span lang="th">นับใบสมัครที่ IT ส่งเข้ามาแต่ละรอบ เทียบกับรายงาน แล้วแจ้งจำนวนถึงทุกฝ่าย</span><span lang="en">Counts each round's applications, reconciles with IT's report, and emails the count to all teams.</span></td><td>VBA, Power Automate, Teams</td></tr>
+      <tr><td><span lang="th">รายงาน E-App Bypass ประจำวัน</span><span lang="en">Daily E-App Bypass report</span></td><td><span lang="th">หาเคสที่ฝ่ายการเงินบันทึกรับเบี้ยวันนั้น ส่งสรุปทุกวัน 17.00 น.</span><span lang="en">Finds cases Finance recorded as paid today; summary at 17:00 daily.</span></td><td>Power Automate, Office Scripts</td></tr>
+      <tr><td><span lang="th">รายงาน Compliance Risk รายเดือน</span><span lang="en">Monthly Compliance Risk report</span></td><td><span lang="th">ดึงข้อมูลจากไฟล์ต้นทาง เติมลงแม่แบบรายงาน และส่งอีเมลทุกเดือน</span><span lang="en">Extracts source data, fills the report template and emails it monthly.</span></td><td>Power Automate, Office Scripts</td></tr>
+      <tr><td><span lang="th">ทะเบียนขอประวัติการรักษา (APS) และรายงาน SLA รายเดือน</span><span lang="en">Medical-record (APS) register and monthly SLA report</span></td><td><span lang="th">ดึงเคส APS ใหม่เข้าทะเบียนทุกวัน และวัดระยะเวลาตอบกลับของโรงพยาบาลรายเดือน</span><span lang="en">Adds new APS cases to the register daily and measures hospital turnaround monthly.</span></td><td>Power Automate, Office Scripts</td></tr>
+      <tr><td><span lang="th">รายงานติดตามเอกสารต้นฉบับคงค้าง</span><span lang="en">Outstanding original-documents report</span></td><td><span lang="th">จับคู่กับรายงานพิมพ์กรมธรรม์ เติมวันที่รับอัตโนมัติ และส่งเฉพาะเคสที่ยังค้าง</span><span lang="en">Matches against the policy-print report, fills receipt dates and sends only what is still outstanding.</span></td><td>Power Automate, Office Scripts</td></tr>
+      <tr class="grp"><td colspan="3"><span lang="th">แจ้งตัวแทนและฝ่ายที่เกี่ยวข้อง</span><span lang="en">Notifying agents and partner teams</span></td></tr>
+      <tr><td>Auto SMS Generator</td><td><span lang="th">สร้างไฟล์ SMS แจ้งสถานะ Reject / Issue / Pending ให้ตัวแทน รอบเช้าและบ่าย พร้อมยกเคสค้างไปรอบถัดไป</span><span lang="en">Builds SMS files for Reject / Issue / Pending status, morning and afternoon, carrying open cases forward.</span></td><td>VBA → Power Automate, Office Scripts</td></tr>
+      <tr><td><span lang="th">SMS เคส Pending ที่ส่งเอกสารมาไม่ครบ</span><span lang="en">SMS for partially-submitted Pending cases</span></td><td><span lang="th">เทียบไฟล์วันนี้กับเมื่อวาน หาเคสที่ได้เอกสารบางส่วน แล้วสร้างข้อความแจ้ง</span><span lang="en">Diffs today's file against yesterday's snapshot to find partial submissions and builds the notices.</span></td><td>Power Automate, Office Scripts</td></tr>
+      <tr><td><span lang="th">อีเมล Counter Offer</span><span lang="en">Counter-offer emails</span></td><td><span lang="th">แยกเคสเป็นสองช่องทาง ตรวจไฟล์จดหมายครบก่อนส่ง แนบไฟล์ และบันทึก Batch Log</span><span lang="en">Splits cases by channel, checks every letter file before sending, attaches them and writes a batch log.</span></td><td>Power Automate, Power Query</td></tr>
+      <tr class="grp"><td colspan="3"><span lang="th">แจ้งเตือนทีม</span><span lang="en">Team alerts</span></td></tr>
+      <tr><td><span lang="th">แจ้งเตือนอีเมลที่ยังไม่มีใครตอบ</span><span lang="en">Unanswered-email alert</span></td><td><span lang="th">ถ้าอีเมลจากผู้ส่งที่กำหนดยังไม่มีคนในทีมตอบภายใน 20 นาที แจ้งเตือนใน Teams</span><span lang="en">Alerts in Teams when an email from watched senders has no team reply within 20 minutes.</span></td><td>Power Automate, Teams</td></tr>
+      <tr><td><span lang="th">บอทตอบคำถามในแชตกลุ่ม Teams</span><span lang="en">Teams group-chat FAQ bot</span></td><td><span lang="th">ค้นคำตอบจาก FAQ และคู่มือพิจารณารับประกันด้วยคำค้น ตอบในแชตกลุ่ม</span><span lang="en">Answers keyword questions from the FAQ and underwriting guidebook inside group chats.</span></td><td>Power Automate, Teams</td></tr>
+      <tr class="grp"><td colspan="3"><span lang="th">เครื่องมือหน้างาน</span><span lang="en">Desk tools</span></td></tr>
+      <tr><td>Doc Receive Checker</td><td><span lang="th">ค้นด้วยเลขกรมธรรม์หรือเลขบัตร รวมข้อมูล 4 ไฟล์ บอกว่าเป็นสำเนาหรือต้นฉบับของเคสเดิมหรือไม่</span><span lang="en">Search by policy or ID; combines 4 files and tells whether a copy or original belongs to an existing case.</span></td><td>HTML, JavaScript</td></tr>
+      <tr><td>UW Assign</td><td><span lang="th">แจกเคสใหม่ให้ผู้พิจารณาตามน้ำหนักงาน</span><span lang="en">Assigns new cases to underwriters by weighted workload.</span></td><td><span lang="th">เว็บแอป</span><span lang="en">Web app</span></td></tr>
+      <tr><td>PathHub</td><td><span lang="th">รวมทางลัดโฟลเดอร์ ไฟล์ และระบบที่ใช้บ่อย ให้ทั้งทีมใช้ร่วมกัน</span><span lang="en">Shared shortcuts to frequently used folders, files and systems.</span></td><td>HTML</td></tr>
+    </tbody></table></div>
+  <p class="note"><span lang="th">บางงานยังอยู่ในช่วงทดสอบกับผู้ใช้</span><span lang="en">Some items are still in user testing.</span></p>
+</section>
+
+<section id="deep">
+  <h2><span lang="th">เจาะลึก 3 งาน</span><span lang="en">Three deep dives</span></h2>
+  <p class="sub"><span lang="th">เลือกงานที่แสดงการวิเคราะห์ กติกาธุรกิจ และการแก้ปัญหาได้ชัดที่สุด</span><span lang="en">Chosen because they show analysis, business rules and problem-solving most clearly.</span></p>
+
+  <article class="case" id="case-round">
+    <h3><span lang="th">1. รายงานจำนวนใบสมัครรายรอบ E-App (WEB) และ Internet Sale</span><span lang="en">1. Per-round application counts, E-App (WEB) and Internet Sale</span></h3>
+    <p class="case-role"><span lang="th"><b>บทบาทของฉัน:</b> กำหนดกติกาว่ารอบไหนส่งเมื่อไหร่ รวมถึงวันหยุดและช่วงปิดยอดสิ้นเดือน ออกแบบการตรวจนับก่อนส่ง เลือกสถาปัตยกรรมหลังทดลองทางเลือกที่ใช้ไม่ได้ และเขียนคู่มือผู้ใช้</span><span lang="en"><b>My role:</b> I defined when each round is sent, including holidays and month-end closing, designed the pre-send reconciliation, chose the architecture after ruling out options that failed, and wrote the user manual.</span></p>
+    <ul class="tags"><li>Excel VBA</li><li>Power Automate</li><li>Webhook</li><li>Teams</li><li>Business rules</li></ul>
+    <div class="psr">
+      <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
+        <p><span lang="th">IT ส่งใบสมัครเข้ามาวันละ 5 รอบ ทีมต้องนับโฟลเดอร์ เทียบกับรายงาน และส่งอีเมลแจ้งหลายฝ่ายด้วยมือ ลืมส่ง ส่งผิดเวลา หรือนับพลาดได้ง่าย ไฟล์อยู่บนไดรฟ์เครือข่ายที่ระบบบนคลาวด์มองไม่เห็น</span><span lang="en">IT delivers applications in 5 rounds a day. The team counted folders, reconciled with a report and emailed several teams by hand, so forgotten, mistimed or miscounted sends were easy. The files sit on a network drive that cloud tools cannot see.</span></p></div>
+      <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
+        <p><span lang="th">ปุ่มใน Excel นับและตรวจเทียบในเครื่อง แล้วส่งผลตรงไปที่ Flow ผ่าน webhook Flow ตัดสินใจเองว่าจะส่งอีเมลรอบนี้เลย รอรวมในอีเมลสรุปเช้า หรือแจ้งข้อผิดพลาดใน Teams</span><span lang="en">An Excel button counts and reconciles locally, then posts the result straight to a flow via webhook. The flow decides whether to email now, hold for the morning summary, or raise a Teams alert.</span></p></div>
+      <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
+        <p><span lang="th">ใช้งานจริงตั้งแต่ พ.ย. 2026 ส่งถึงหลายฝ่าย ทุกรอบถูกตรวจนับก่อนส่ง รอบที่ไม่ตรงจะไม่ส่งและแจ้งพร้อมรหัสสาเหตุ มีคู่มือผู้ใช้ 14 สไลด์</span><span lang="en">Live since November 2026, sending to several teams. Every round is reconciled before sending; a mismatch is held and alerted with a reason code. A 14-slide user manual was delivered.</span></p></div>
+    </div>
+    <details>
+      <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
+      <div class="tablewrap"><table>
+        <thead><tr><th>ID</th><th><span lang="th">กติกาธุรกิจ</span><span lang="en">Business rule</span></th></tr></thead>
+        <tbody>
+          <tr><td>BR-1</td><td><span lang="th">รอบ 09.00, 15.00, 17.00 ของวันทำงาน ส่งอีเมลวันเดียวกัน</span><span lang="en">Workday rounds at 09:00, 15:00 and 17:00 are emailed the same day.</span></td></tr>
+          <tr><td>BR-2</td><td><span lang="th">รอบ 19.00, 21.00 และทุกรอบในวันหยุด รวมในอีเมลสรุปเช้าวันทำงานถัดไป</span><span lang="en">The 19:00 and 21:00 rounds and every holiday round go into the next workday's morning summary.</span></td></tr>
+          <tr><td>BR-3</td><td><span lang="th">ช่วงปิดยอดสิ้นเดือน ทุกรอบส่งทันที แม้เป็นวันหยุด และรอบนั้นจะไม่ซ้ำในอีเมลสรุปเช้า</span><span lang="en">During month-end closing every round is sent immediately, even on holidays, and is then left out of the morning summary.</span></td></tr>
+          <tr><td>BR-4</td><td><span lang="th">เลยเวลารอบ 30 นาทีแล้วยังไม่มีไฟล์ นับเป็น 0 ราย และต้องแจ้งว่า 0</span><span lang="en">With no files 30 minutes after the round time, the round counts as 0 and is reported as 0.</span></td></tr>
+          <tr><td>BR-5</td><td><span lang="th">จำนวนหรือเลขใบสมัครไม่ตรงกับรายงาน ไม่ส่งอีเมล แจ้งใน Teams พร้อมรหัสสาเหตุ</span><span lang="en">If counts or application numbers do not match the report, no email is sent; Teams gets an alert with a reason code.</span></td></tr>
+        </tbody></table></div>
+      <ul>
+        <li><span lang="th"><b>ทางเลือกที่ตัดทิ้ง:</b> รอไฟล์ซิงก์ขึ้น SharePoint แล้วให้ Flow อ่าน ใช้ไม่ได้จริงเพราะซิงก์ช้าหรือไม่ขึ้น จึงให้ Excel ส่งผลตรงไปที่ Flow แทน ไม่ต้องพึ่งการซิงก์</span><span lang="en"><b>Option ruled out:</b> waiting for files to sync to SharePoint for the flow to read failed in practice (slow or missing sync), so Excel posts results to the flow directly instead.</span></li>
+        <li><span lang="th"><b>รหัสสาเหตุ 7 แบบ</b> เช่น จำนวนไม่ตรง เลขซ้ำในรายงาน ไม่พบไฟล์รายงาน ให้คนอ่านรู้ทันทีว่าต้องแจ้งใครแก้</span><span lang="en"><b>Seven reason codes</b>, such as count mismatch, duplicate numbers or missing report, so readers know at once who must fix what.</span></li>
+        <li><span lang="th"><b>ตรวจปัญหาจากหลักฐาน:</b> ปุ่มสิ้นเดือนกดแล้วไม่มีอีเมลออก ตรวจ run history พบว่าค่าที่ส่งเข้ามาบอกว่าไม่ต้องบังคับส่ง สูตรใน Flow ถูกต้อง สาเหตุจริงอยู่ที่ปุ่มที่กด ไม่ได้แก้ Flow โดยไม่จำเป็น</span><span lang="en"><b>Evidence-first troubleshooting:</b> when a month-end send produced no email, the run history showed the incoming flag said "do not force". The flow logic was correct; the cause was which button had been pressed, so the flow was left untouched.</span></li>
+        <li><span lang="th"><b>บทเรียน:</b> ปฏิทินวันหยุดที่อยู่ในโฟลเดอร์ซิงก์ของเครื่องหนึ่ง ใช้ไม่ได้เมื่อทำงานผ่าน Remote Desktop จึงต้องวางข้อมูลอ้างอิงไว้ที่ที่ทุกเครื่องเข้าถึงได้</span><span lang="en"><b>Lesson:</b> a holiday calendar in one PC's synced folder is invisible over remote desktop, so reference data must live where every machine can reach it.</span></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="case" id="case-cntof">
+    <h3><span lang="th">2. อีเมล Counter Offer พร้อมไฟล์แนบ</span><span lang="en">2. Counter-offer emails with attachments</span></h3>
+    <p class="case-role"><span lang="th"><b>บทบาทของฉัน:</b> แปลงขั้นตอนมือเป็นข้อกำหนด 12 ช่วง กำหนดการตรวจนับก่อนส่ง รูปแบบ Batch ID และโครงสร้าง Log สองระดับ</span><span lang="en"><b>My role:</b> I turned a manual routine into a 12-phase specification and defined pre-send checks, the batch-ID format and a two-level log.</span></p>
+    <ul class="tags"><li>Power Automate</li><li>Power Query</li><li>Validation</li><li>Audit log</li></ul>
+    <div class="psr">
+      <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
+        <p><span lang="th">ทุกวันต้องคัดลอกไฟล์จดหมายตามเลขกรมธรรม์ไปโฟลเดอร์ของ IT แล้วส่งอีเมลแนบไฟล์แยกสองช่องทางขาย ไฟล์ขาดหรือแนบผิดทำให้ตัวแทนไม่ได้รับเอกสาร</span><span lang="en">Every day letter files were copied by policy number to IT's folder and emailed, with attachments, separately to two sales channels. A missing or wrong attachment left agents without the letter.</span></p></div>
+      <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
+        <p><span lang="th">Flow ทุกวันทำการ 11.00 น. แยกเคสตามช่องทาง ส่งช่องทางละหนึ่งอีเมลพร้อมตารางและไฟล์แนบทั้งหมด ก่อนส่งต้องได้ จำนวนรายการ = ไฟล์ที่พบ = ไฟล์ที่คัดลอก = ไฟล์แนบ</span><span lang="en">A flow at 11:00 on workdays splits cases by channel and sends one email per channel with a table and all attachments. Before sending: records = files found = files copied = attachments.</span></p></div>
+      <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
+        <p><span lang="th">ถ้านับไม่ตรง ระบบไม่ส่งและแจ้งทีมใน Teams ทุกการส่งตรวจย้อนได้จาก Batch Log และ Detail Log วันที่ไม่มีเคสบันทึกไว้โดยไม่ส่งอีเมล</span><span lang="en">On any mismatch nothing is sent and the team is alerted in Teams. Every send is traceable in the batch and detail logs; days with no cases are logged without an email.</span></p></div>
+    </div>
+  </article>
+
+  <article class="case" id="case-drc">
+    <h3><span lang="th">3. Doc Receive Checker ตรวจรับเอกสารใบคำขอ</span><span lang="en">3. Doc Receive Checker, document intake</span></h3>
+    <p class="case-role"><span lang="th"><b>บทบาทของฉัน:</b> รวบรวมคำถามที่คนรับเอกสารต้องตอบให้ได้ กำหนดกติกาตรวจสำเนาและต้นฉบับ และตรวจรับตามกรณีจริงที่หน้างาน</span><span lang="en"><b>My role:</b> I listed the questions the intake desk must answer, defined copy and original rules, and accepted the tool against real desk scenarios.</span></p>
+    <ul class="tags"><li>HTML</li><li>JavaScript</li><li><span lang="th">ทำงานออฟไลน์</span><span lang="en">Offline</span></li><li><span lang="th">ชุดทดสอบอัตโนมัติ</span><span lang="en">Automated tests</span></li></ul>
+    <div class="psr">
+      <div class="p"><h4><span lang="th">ปัญหา</span><span lang="en">Problem</span></h4>
+        <p><span lang="th">เมื่อเอกสารมาถึง ต้องเปิด 4 ไฟล์เพื่อตอบว่าเคสนี้อยู่ในระบบหรือยัง เคยรับสำเนาแล้วหรือไม่ และต้นฉบับนี้ต้องไปแนบกับสำเนาไหน ลูกค้าคนเดียวอาจมีหลายใบคำขอ ทำให้รับผิดใบได้</span><span lang="en">When documents arrived, staff opened 4 files to learn whether the case was keyed, whether a copy had been received, and which copy an original belonged with. One customer can hold several applications, so mix-ups happened.</span></p></div>
+      <div class="s"><h4><span lang="th">วิธีแก้</span><span lang="en">Solution</span></h4>
+        <p><span lang="th">หน้าเว็บไฟล์เดียวที่ทำงานในเครื่อง ไม่ส่งข้อมูลออกนอกเครื่อง ค้นด้วยเลขกรมธรรม์หรือเลขบัตร แสดงทุกใบคำขอของลูกค้าคนนั้น เตือนเอกสารซ้ำ และขึ้นป้ายเด่นเมื่อมีสำเนารอต้นฉบับ</span><span lang="en">A single-file page that runs locally with no data leaving the machine. Search by policy or ID, see every application for that customer, get duplicate warnings, and a prominent banner when a copy is waiting for its original.</span></p></div>
+      <div class="r"><h4><span lang="th">ผลลัพธ์</span><span lang="en">Result</span></h4>
+        <p><span lang="th">ค้นครั้งเดียวได้คำตอบจากทั้ง 4 ไฟล์ บอกตำแหน่งของสำเนาในรายงาน ทำให้หยิบไปแนบได้ทันที ทุกการแก้ไขผ่านชุดทดสอบอัตโนมัติก่อนส่งมอบ</span><span lang="en">One search answers from all 4 files and shows where the waiting copy sits in the report, so it can be pulled at once. Every change passes an automated test suite before handover.</span></p></div>
+    </div>
+    <details>
+      <summary><span lang="th">ดูรายละเอียด</span><span lang="en">Show details</span></summary>
+      <ul>
+        <li><span lang="th"><b>ฟังผู้ใช้ก่อนเพิ่มกติกา:</b> เคยเสนอให้ใบคำขอที่ยกเลิกแล้วติ๊กรับเอกสารไม่ได้ ผู้ใช้อธิบายว่าลูกค้ากลับมาขอไม่ยกเลิกและส่งเอกสารเพิ่มได้ จึงไม่ล็อก</span><span lang="en"><b>Listen before adding rules:</b> I proposed blocking withdrawn applications; users explained customers sometimes reverse a withdrawal and send more documents, so they stay selectable.</span></li>
+        <li><span lang="th"><b>ไม่เดาเมื่อข้อมูลไม่ชัด:</b> วันที่ที่อ่านไม่ได้ หรือตัวเลขที่เกินความแม่นยำ จะเตือนให้คนตรวจ ไม่จับคู่เอง</span><span lang="en"><b>No guessing on unclear data:</b> unreadable dates or numbers beyond safe precision raise a warning for a person to check, never an automatic match.</span></li>
+        <li><span lang="th"><b>แผนสำรอง:</b> ทำเวอร์ชัน Excel + Power Query ไว้ด้วย เผื่อหน้าเว็บไม่ได้รับอนุมัติให้ใช้</span><span lang="en"><b>Fallback:</b> an Excel + Power Query version exists in case the web page is not approved for use.</span></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section id="lessons">
+  <h2><span lang="th">สิ่งที่ได้เรียนรู้</span><span lang="en">What I learned</span></h2>
+  <div class="sub"></div>
+  <ul class="plain">
+    <li><span lang="th">ระบบอัตโนมัติที่ดีต้อง "ล้มเหลวแบบมีเสียง" ส่งไม่ได้ต้องมีคนรู้ และต้องรู้ว่าเพราะอะไร</span><span lang="en">Good automation fails loudly: when it cannot send, someone knows, and knows why.</span></li>
+    <li><span lang="th">ตรวจหลักฐานจาก run history ก่อนสรุปสาเหตุ ช่วยไม่ให้แก้ผิดจุด</span><span lang="en">Reading the run history before naming a cause keeps fixes in the right place.</span></li>
+    <li><span lang="th">เครื่องมือที่หลายคนใช้ ต้องมีคู่มือ กติกา และเจ้าของร่วม เพื่อให้ส่งต่องานได้เมื่อคนสร้างไม่อยู่</span><span lang="en">Tools many people rely on need a manual, written rules and a co-owner, so the work survives the builder's absence.</span></li>
+    <li><span lang="th">สร้างด้วยการพัฒนาแบบมี AI ช่วย (Claude) โดยฉันเป็นเจ้าของขอบเขต กติกาธุรกิจ การตัดสินใจ และการตรวจรับ</span><span lang="en">Built with AI-assisted development (Claude); I owned scope, business rules, decisions and acceptance.</span></li>
+  </ul>
+  <p style="margin-top:24px"><a href="index.html#cases"><span lang="th">← กลับไปหน้าผลงานทั้งหมด</span><span lang="en">← Back to all case studies</span></a></p>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap contact">
+    <p><b><span lang="th">ติดต่อ</span><span lang="en">Contact</span></b><br>
+      <a href="https://www.linkedin.com/in/phakkaporn">linkedin.com/in/phakkaporn</a> · phakkaporn.f@gmail.com · <span lang="th">กรุงเทพฯ</span><span lang="en">Bangkok, Thailand</span></p>
+    <p><span lang="th">เรื่องเล่าทั้งหมดไม่ระบุชื่อลูกค้า ชื่อพนักงาน และข้อมูลจริงของบริษัท</span><span lang="en">All stories are described without customer, staff or company data.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var bTh = document.getElementById('btn-th');
+  var bEn = document.getElementById('btn-en');
+  function setLang(l, save) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    bTh.setAttribute('aria-pressed', String(l === 'th'));
+    bEn.setAttribute('aria-pressed', String(l === 'en'));
+    document.title = 'Automation System · Pakaporn Fangtong';
+    if (save) { try { localStorage.setItem('pf-lang', l); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'th', false);
+  bTh.addEventListener('click', function () { setLang('th', true); });
+  bEn.addEventListener('click', function () { setLang('en', true); });
+})();
+</script>
+</body>
+</html>
